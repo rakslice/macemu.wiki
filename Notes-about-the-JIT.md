@@ -1,8 +1,10 @@
-Basic approach
+### Basic approach
 
 SheepShaver works on both machines with a real PowerPC CPU (what it was originally for IIUC), where it is a 'virtual machine' that can use the real CPU for non-privileged instructions, and on machines with some other machine architecture, where it emulates a PowerPC CPU. In general the approach of SheepShaver for PowerPC emulation is that the `powerpc_cpu` object holds all of the state of the CPU at a given time, and code blocks corresponding to the different kinds of PowerPC machine instructions operate on that state to carry out the work of a machine instruction, thereby performing the emulation. In the non-JIT case these code blocks are ordinary (though heavily templated) functions / function objects that the emulator calls directly one after another for whatever the current instruction of the emulated CPU is.  In the JIT case these code blocks are pregenerated host machine assembly language sequences that have been emitted in advance by the `gen_*` member function in the `powerpc_dyngen` object, usually corresponding to a kind of PowerPC machine instruction the emitted code emulates.  Either way, the CPU state lives in the `powerpc_cpu` object; if the PowerPC machine instruction manipulates a register, the emulator's code block for it manipulates the register value in the `powerpc_cpu` object.
 
 During JIT-emitted code on `x86` 32-bit Intel, the address of `powerpc_cpu` lives in the `%ebp` register.  The JIT-emitted code uses this pointer both to manipulate the parts of the CPU state that emulated machine instructions operate on, as well as to call other methods of `powerpc_cpu`, such as when calling back in to the JIT as part of block chaining when that is in use.
+
+### A note about debugging
 
 Normally `%ebp` on x86 is used as a stack base pointer; when debugging SheepShaver using `gdb` backtraces stop working right at the point when the JIT-emitted code puts the `powerpc_cpu` pointer into `%ebp`, and start working again at the point where the saved `%ebp` value is restored. For instance in the code emitted by `gen_op_execute`:
 
@@ -28,3 +30,5 @@ Dump of assembler code from 0x6270010 to 0x6270050:
    0x06270048:  90      nop
    0x06270049:  8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
 ```
+
+The emitted code, which of course `gdb` has no debug info for, is generally doing things with the stack that `gdb` is not aware of, so backtraces beyond this point are of limited usefulness generally.  However I think it's useful to understand why you can sometimes have a backtrace even if `gdb` has no idea what function the current instruction is in, and sometimes not.
