@@ -2,4 +2,29 @@ Basic approach
 
 SheepShaver works on both machines with a real PowerPC CPU (what it was originally for IIUC), where it is a 'virtual machine' that can use the real CPU for non-privileged instructions, and on machines with some other machine architecture, where it emulates a PowerPC CPU. In general the approach of SheepShaver for PowerPC emulation is that the `powerpc_cpu` object holds all of the state of the CPU at a given time, and code blocks corresponding to the different kinds of PowerPC machine instructions operate on that state to carry out the work of a machine instruction, thereby performing the emulation. In the non-JIT case these code blocks are ordinary (though heavily templated) functions / function objects that the emulator calls directly one after another for whatever the current instruction of the emulated CPU is.  In the JIT case these code blocks are pregenerated host machine assembly language sequences that have been emitted in advance by the `gen_*` member function in the `powerpc_dyngen` object, usually corresponding to a kind of PowerPC machine instruction the emitted code emulates.  Either way, the CPU state lives in the `powerpc_cpu` object; if the PowerPC machine instruction manipulates a register, the emulator's code block for it manipulates the register value in the `powerpc_cpu` object.
 
-During JIT-emitted code on `x86` 32-bit Intel, the address of `powerpc_cpu` lives in the `%ebp` register.  The JIT code uses this pointer both to manipulate the parts of the CPU state that emulated machine instructions operate on, as well as to call other methods of `powerpc_cpu` such as when calling back in to the JIT as part of block chaining when that is in use.
+During JIT-emitted code on `x86` 32-bit Intel, the address of `powerpc_cpu` lives in the `%ebp` register.  The JIT-emitted code uses this pointer both to manipulate the parts of the CPU state that emulated machine instructions operate on, as well as to call other methods of `powerpc_cpu`, such as when calling back in to the JIT as part of block chaining when that is in use.
+
+Normally `%ebp` on x86 is used as a stack base pointer; when debugging SheepShaver using `gdb` backtraces stop working right at the point when the JIT-emitted code puts the `powerpc_cpu` pointer into `%ebp`, and start working again at the point where the saved `%ebp` value is restored. For instance in the code emitted by `gen_op_execute`:
+
+```
+(gdb) disas /r  0x6270010,+0x40
+Dump of assembler code from 0x6270010 to 0x6270050:
+   0x06270010:  83 ec 50        sub    $0x50,%esp
+   0x06270013:  89 6c 24 4c     mov    %ebp,0x4c(%esp) <---- save old %ebp to stack
+   0x06270017:  8b 6c 24 58     mov    0x58(%esp),%ebp <---- put new value into %ebp
+   0x0627001b:  89 5c 24 48     mov    %ebx,0x48(%esp)
+   0x0627001f:  89 74 24 44     mov    %esi,0x44(%esp)
+   0x06270023:  89 7c 24 40     mov    %edi,0x40(%esp)
+   0x06270027:  ff 64 24 54     jmp    *0x54(%esp)
+   0x0627002b:  90      nop
+   0x0627002c:  8d 74 26 00     lea    0x0(%esi,%eiz,1),%esi
+   0x06270030:  ff 54 24 54     call   *0x54(%esp)
+   0x06270034:  8b 7c 24 40     mov    0x40(%esp),%edi
+   0x06270038:  8b 74 24 44     mov    0x44(%esp),%esi
+   0x0627003c:  8b 5c 24 48     mov    0x48(%esp),%ebx
+   0x06270040:  8b 6c 24 4c     mov    0x4c(%esp),%ebp <---- put saved value back into %ebp
+   0x06270044:  83 c4 50        add    $0x50,%esp
+   0x06270047:  c3      ret
+   0x06270048:  90      nop
+   0x06270049:  8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
+```
