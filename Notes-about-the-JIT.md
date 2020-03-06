@@ -10,8 +10,8 @@ Normally `%ebp` on x86 is used as a stack base pointer; when debugging SheepShav
 (gdb) disas /r  0x6270010,+0x40
 Dump of assembler code from 0x6270010 to 0x6270050:
    0x06270010:  83 ec 50        sub    $0x50,%esp
-   0x06270013:  89 6c 24 4c     mov    %ebp,0x4c(%esp) <---- save old %ebp to stack
-   0x06270017:  8b 6c 24 58     mov    0x58(%esp),%ebp <---- put new value into %ebp
+   0x06270013:  89 6c 24 4c     mov    %ebp,0x4c(%esp) <---- saves old %ebp to stack
+   0x06270017:  8b 6c 24 58     mov    0x58(%esp),%ebp <---- puts new value into %ebp
    0x0627001b:  89 5c 24 48     mov    %ebx,0x48(%esp)
    0x0627001f:  89 74 24 44     mov    %esi,0x44(%esp)
    0x06270023:  89 7c 24 40     mov    %edi,0x40(%esp)
@@ -22,7 +22,7 @@ Dump of assembler code from 0x6270010 to 0x6270050:
    0x06270034:  8b 7c 24 40     mov    0x40(%esp),%edi
    0x06270038:  8b 74 24 44     mov    0x44(%esp),%esi
    0x0627003c:  8b 5c 24 48     mov    0x48(%esp),%ebx
-   0x06270040:  8b 6c 24 4c     mov    0x4c(%esp),%ebp <---- put saved value back into %ebp
+   0x06270040:  8b 6c 24 4c     mov    0x4c(%esp),%ebp <---- puts saved value back into %ebp
    0x06270044:  83 c4 50        add    $0x50,%esp
    0x06270047:  c3      ret
    0x06270048:  90      nop
