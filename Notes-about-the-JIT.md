@@ -18,8 +18,8 @@ Dump of assembler code from 0x6270010 to 0x6270050:
    0x06270027:  ff 64 24 54     jmp    *0x54(%esp)
    0x0627002b:  90      nop
    0x0627002c:  8d 74 26 00     lea    0x0(%esi,%eiz,1),%esi
-   0x06270030:  ff 54 24 54     call   *0x54(%esp)
-   0x06270034:  8b 7c 24 40     mov    0x40(%esp),%edi
+   0x06270030:  ff 54 24 54     call   *0x54(%esp)     <---- sends execution off to wherever
+   0x06270034:  8b 7c 24 40     mov    0x40(%esp),%edi <---- return will come back here
    0x06270038:  8b 74 24 44     mov    0x44(%esp),%esi
    0x0627003c:  8b 5c 24 48     mov    0x48(%esp),%ebx
    0x06270040:  8b 6c 24 4c     mov    0x4c(%esp),%ebp <---- puts saved value back into %ebp
