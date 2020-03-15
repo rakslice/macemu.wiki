@@ -1,5 +1,5 @@
 To get a useful image for using directly with SheepShaver or Basilisk II from a compressed Disk Copy image using Disk Copy:
-0. Get the file into an emulated classic Mac
+1. Get the file into an emulated classic Mac
 1. For a `.bin` or `.hqx`, first decode the outer layer using Stuffit Expander or other appropriate tool
 2. Run Disk Copy from its icon.
 3. Use the conversion command in the menu, Image -> Convert Image...
