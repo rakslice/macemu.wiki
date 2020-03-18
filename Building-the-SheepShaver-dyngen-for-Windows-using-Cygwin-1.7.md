@@ -12,4 +12,4 @@ CC='gcc -mwin32' CXX='gcc -mwin32' ./configure --with-gtk=no --enable-jit
 make dyngendeps
 ```
 
-This builds the dyngen and runs it, producing the `basic-dyngen-ops.hpp` and `ppc-dyngen-ops.hpp` files in the current directory.
+This builds the `dyngen.exe` and runs it on the ops objects, producing the `basic-dyngen-ops.hpp` and `ppc-dyngen-ops.hpp` files in the current directory.
