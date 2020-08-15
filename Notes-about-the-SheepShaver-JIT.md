@@ -31,7 +31,7 @@ Dump of assembler code from 0x6270010 to 0x6270050:
    0x06270049:  8d b4 26 00 00 00 00    lea    0x0(%esi,%eiz,1),%esi
 ```
 
-The emitted code, which of course `gdb` has no debug info for, generally has this one level of stack used by `gen_op_execute` that `gdb` is not aware of, so backtraces beyond this point are of limited usefulness generally.  I think it's useful to understand why you can sometimes have a backtrace even if `gdb` has no idea what function the current instruction is in, and sometimes not.
+Code emitted by the JIT, which of course `gdb` has no debug info for, generally has one level of host stack, used by `gen_op_execute` as shown, that `gdb` is not aware of, so backtraces beyond this point are of limited usefulness generally.  I think it's useful to understand why you can sometimes have a backtrace even if `gdb` has no idea what function the current instruction is in, and sometimes not.
 
 But an important thing to keep in mind is that because of the way SheepShaver emulates the PowerPC, the state of the emulated system stack lives in the PowerPC memory and PowerPC registers used for the stack, it doesn't interfere with the host stack. So often you can just reload `$ebp` right from the current level of stack and get a backtrace, fwiw:
 
