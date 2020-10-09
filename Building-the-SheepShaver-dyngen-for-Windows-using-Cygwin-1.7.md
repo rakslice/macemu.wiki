@@ -1,4 +1,4 @@
-The pregenerated dyngen I checked in was built with Cygwin 1.7 2013/04/21 as archived at
+The pregenerated dyngen I checked in for Windows (x86 32-bit) was built with Cygwin 1.7 2013/04/21 as archived at
 http://ctm.crouchingtigerhiddenfruitbat.org/pub/cygwin/circa/2013/04/21/134005/ (see http://www.crouchingtigerhiddenfruitbat.org/Cygwin/timemachine.html#AHEM for instructions on installing an archived Cygwin release). 
 
 To build the dyngen on Cygwin:
