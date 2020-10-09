@@ -1,6 +1,6 @@
 This is information I accumulated in a hurry while trying to get into fixing bugs in the SheepShaver JIT, and is intended to help other people doing the same, not to be an authoritative reference about it. Take this with a grain of salt.
 
-A useful overview of the dyngen approach is found in [Fabrice Bellard's paper "QEMU, a Fast and Portable Dynamic Translator"](https://www.usenix.org/legacy/events/usenix05/tech/freenix/full_papers/bellard/bellard.pdf).  Of course a lot of that is about QEMU features that don't apply to SheepShaver, and it's a bit dense, so it's a bit more useful for confirming parts of an existing understanding than as an introduction.
+A useful overview of the dyngen approach is found in [Fabrice Bellard's paper "QEMU, a Fast and Portable Dynamic Translator" from Usenix '05](https://www.usenix.org/legacy/events/usenix05/tech/freenix/full_papers/bellard/bellard.pdf).  Of course a lot of that is about QEMU features that don't apply to SheepShaver, and it's a bit dense, so it's a bit more useful for confirming parts of an existing understanding than as an introduction.
 
 ### Basic approach
 
