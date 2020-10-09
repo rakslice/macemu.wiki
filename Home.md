@@ -1,1 +1,1 @@
-Welcome to the macemu wiki!
+Rakslice's `macemu` notes
