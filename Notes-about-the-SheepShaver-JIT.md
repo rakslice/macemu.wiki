@@ -6,7 +6,9 @@ SheepShaver works on both machines with a real PowerPC CPU (what it was original
 
 A useful overview of the dyngen approach is found in [Fabrice Bellard's paper "QEMU, a Fast and Portable Dynamic Translator" from Usenix '05](https://www.usenix.org/legacy/events/usenix05/tech/freenix/full_papers/bellard/bellard.pdf).  Of course a lot of that is about QEMU features that don't apply to SheepShaver, and it's a bit dense, so it's a bit more useful for confirming parts of an existing understanding than as an introduction.
 
-It should be noted that QEMU abandoned the dyngen after 0.90b, in favour of something more maintainable, a wise move even at the expense of some runtime performance due to dyngen's brittleness, which as gcc continued to evolve made dyngen' implementation time tradeoff of glue code, compiler flag testing, and code block massaging in exchange for not having to write explicit machine code generation code for different machine architectures less winning. It should also be noted that while sheepshaver used QEMU's dyngen it didn't use QEMU's PPC emulation -- you could bolt the dyngen approach onto the side of a variety of different interpretive CPU emulators, and indeed this seems to be what happened.
+It should be noted that QEMU abandoned the dyngen after 0.90b, in favour of something more maintainable, a wise move even at the expense of some runtime performance due to dyngen's brittleness, which as gcc continued to evolve made dyngen' implementation time tradeoff of glue code, compiler flag testing, and code block massaging in exchange for not having to write explicit machine code generation code for different machine architectures less winning. 
+
+It should also be noted that while sheepshaver used QEMU's dyngen it didn't use QEMU's PPC emulation -- you could bolt the dyngen approach onto the side of a variety of different interpretive CPU emulators, and indeed this seems to be what happened.
 
 The JIT code generation that uses the blocks from the dyngen is augmented for x86 and amd64 with more conventional machine code generation by explicit code, for instance for ppc vector operations in `ppc-jit.cpp`.
 
